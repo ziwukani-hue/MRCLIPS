@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+:root {
+  --mrclips-bg: #f6f7fb;
+  --mrclips-surface: #ffffff;
+  --mrclips-foreground: #0f172a;
+  --mrclips-muted: #64748b;
+  --mrclips-border: #e2e8f0;
+  --mrclips-primary: #6d28d9;
+  --mrclips-primary-strong: #5b21b6;
+  --mrclips-accent: #ec4899;
+  --mrclips-accent-strong: #db2777;
+  --mrclips-radius: 12px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --mrclips-bg: #0b1020;
+    --mrclips-surface: #111830;
+    --mrclips-foreground: #e2e8f0;
+    --mrclips-muted: #94a3b8;
+    --mrclips-border: #243049;
+    --mrclips-primary: #8b5cf6;
+    --mrclips-primary-strong: #a78bfa;
+    --mrclips-accent: #f472b6;
+    --mrclips-accent-strong: #ec4899;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--mrclips-bg);
+  --color-surface: var(--mrclips-surface);
+  --color-foreground: var(--mrclips-foreground);
+  --color-muted: var(--mrclips-muted);
+  --color-border: var(--mrclips-border);
+  --color-primary: var(--mrclips-primary);
+  --color-primary-strong: var(--mrclips-primary-strong);
+  --color-accent: var(--mrclips-accent);
+  --color-accent-strong: var(--mrclips-accent-strong);
+  --radius-card: var(--mrclips-radius);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  background: var(--mrclips-bg);
+  color: var(--mrclips-foreground);
+  font-family: var(--font-sans);
+}
+
+/* Auth screens: dark purple base with pink glow accents. */
+.auth-backdrop {
+  background-color: #070311;
+  background-image:
+    radial-gradient(60% 55% at 15% 10%, rgba(109, 40, 217, 0.45), transparent 65%),
+    radial-gradient(50% 50% at 85% 20%, rgba(236, 72, 153, 0.32), transparent 65%),
+    radial-gradient(60% 60% at 50% 100%, rgba(139, 92, 246, 0.22), transparent 70%),
+    linear-gradient(160deg, #080313 0%, #120624 55%, #1a0930 100%);
+}
+
+.auth-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 75% 65% at 50% 40%,
+    black 30%,
+    transparent 75%
+  );
+  mask-image: radial-gradient(
+    ellipse 75% 65% at 50% 40%,
+    black 30%,
+    transparent 75%
+  );
+}
